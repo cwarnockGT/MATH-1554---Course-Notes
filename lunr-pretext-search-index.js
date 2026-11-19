@@ -3382,7 +3382,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "",
   "title": "10.2 Google PageRank",
-  "body": " 10.2 Google PageRank   10.2 Google PageRank   Overview   Topics   Review of Markov chains  Steady-state theorem for Markov chains  Modeling website usage with Markov chains  Computing PageRank     Goals   Determine whether a stochastic matrix is regular.  Use matrix powers and theorems to describe long-term behavior.  Construct transition and Google matrices and compute PageRank.      Recall : A rental company has three locations A, B, and C.     rented from    A B C    A .8 .1 .2    returned to B .2 .6 .3    C .0 .3 .5     There are 18 cars at each location initially. What happens in the long run?       Long-Term Behavior  Recall from Section 4.9\/5.9 Markov Chains , that for Markov Chain problems involving a regular stochastic matrix , we can find the unique steady-state vector by finding the unique probability eigenvector corresponding to an eigenvalue of . This involves solving the equation .  For the stochastic matrices , called Google Matrices, that we will create in our PageRank problems, it is going to be extremely difficult to solve . So, we instead determine a different way to identify the steady-state vector.   Convergence of Regular Stochastic Matrices   If is a regular stochastic matrix with and with unique steady-state vector , then:    There is a stochastic matrix such that .   For any starting probability vector , we have that .  Each column of equals .  is the unique eigenvector with eigenvalue .  All eigenvalues of satisfy .     Focusing on (3), we see that an alternative way to find the unique steady-state vector is to take large powers of and see what vector the columns of are converging to. This will require a computer.     Example 1: A Web Graph    Suppose we have 5 web pages that link to each other according to the following diagram:    Directed graph of 5 web page links, where nodes represent pages and arrows represent hyperlinks used to build a transition matrix.   Note that Page A has direct links to pages .  If a user on a page in this web is equally likely to go to any of the pages that their page links to, construct a stochastic matrix that represents how users navigate this web.      Note that the matrix formed in describes how users transition between pages in the web after clicking a single link.  What does describe?  What does describe?  By , if is a regular stochastic matrix, then . Each entry of the unique steady-state vector is describing the how likely someone is to be on that webpage in the long run.  Therefore, is describing the popularity or importance of each page in the web.  The PageRank is the ranking assigned to each page based on its importance, which is determined from . The highest ranked page has PageRank 1, the second has PageRank 2, and so on.    Is the matrix from regular?    Adjustment 1: Dangling Nodes   Adjustment 1   If a page has no outgoing links, a user moves to any page with equal probability. We call this modified stochastic matrix to .      With this adjustment, what is for ? Is it regular?      Adjustment 2   A user at any page will navigate to any page among those that their webpage links to with equal probability , and to any page in the web with equal probability . Then, the stochastic matrix becomes , where is an stochastic matrix with every entry equal to . The matrix is called the Google Matrix . The value is known as the damping factor . Google is said to use .      With this adjustment and with , what is for ? Is it regular?       Computing PageRank  Because is a regular stochastic matrix, we have that for any initial probability vector we have that . In practice, we can compute the PageRank for each page in the web by evaluating for large and then using . The elements of the resulting columns of give the PageRanks of each page in the web.    Let be the Google matrix from . Assuming , determine the PageRank of each of the pages in the web.         When PageRank was devised, in 1996, Yahoo! used humans to provide a \"index for the Internet\", which was 10 million pages.  The PageRank algortihm was produced as a competing method. The patent was awarded to Stanford University, and exclusively licensed to the newly formed Google corporation.  Brin and Page combined the PageRank algorithm with a webcrawler to provide regular updates to the Google matrix for the web.  The explosive growth of the web soon overwhelmed human based approaches to searching the internet.          Consider the following webpage:   A web containing 7 pages and the links between them.      Determine the Google matrix for this web, with .      Determine the PageRank of each page if .       "
+  "body": " 10.2 Google PageRank   10.2 Google PageRank   Overview   Topics   Review of Markov chains  Steady-state theorem for Markov chains  Modeling website usage with Markov chains  Computing PageRank     Goals   Determine whether a stochastic matrix is regular.  Use matrix powers and theorems to describe long-term behavior.  Construct transition and Google matrices and compute PageRank.      Recall : A rental company has three locations A, B, and C.     rented from    A B C    A .8 .1 .2    returned to B .2 .6 .3    C .0 .3 .5     There are 18 cars at each location initially. What happens in the long run?    Recall that the stochastic matrix for this problem is . Let . We have that the term in the Markov Chain is given by . Note is regular since has only positive entries. guarantees that there is a unique steady-state vector for ; that is, there is a unique probability vector so that . We now know that is an eigenvector of corresponding to an eigenvalue of which is also a probability vector. We have that the \"final\" vector in the Markov Chain is , where is the sum of the entries of . Thus, the final vector is .       Long-Term Behavior  Recall from Section 4.9\/5.9 Markov Chains , that for Markov Chain problems involving a regular stochastic matrix , we can find the unique steady-state vector by finding the unique probability eigenvector corresponding to an eigenvalue of . This involves solving the equation .  For the stochastic matrices , called Google Matrices, that we will create in our PageRank problems, it is going to be extremely difficult to solve . So, we instead determine a different way to identify the steady-state vector.   Convergence of Regular Stochastic Matrices   If is a regular stochastic matrix with and with unique steady-state vector , then:    There is a stochastic matrix such that .   For any starting probability vector , we have that .  Each column of equals .  is the unique eigenvector with eigenvalue .  All eigenvalues of satisfy .     First, note that (2) is guaranteed since is regular and so has a unique steady state vector regardless of the starting probability vector . We can prove (3) by observing that for any , we have that the column of is given by by (2). Hence, every column of is equal to .    Focusing on (3), we see that an alternative way to find the unique steady-state vector is to take large powers of and see what vector the columns of are converging to. This will require a computer.     Example 1: A Web Graph    Suppose we have 5 web pages that link to each other according to the following diagram:    Directed graph of 5 web page links, where nodes represent pages and arrows represent hyperlinks used to build a transition matrix.   Note that Page A has direct links to pages .   B and D.   If a user on a page in this web is equally likely to go to any of the pages that their page links to, construct a stochastic matrix that represents how users navigate this web.    Assuming at each step that we have to click a link to travel to the next page, we find . Notice that the fifth column is since there are no links leaving Page E. This creates a non-stochastic matrix, which is not good for our problem. To fix this we replace column 5 with since if you are on Page E, you are stuck that after each step since there is no way to travel somewhere else. Therefore, the stochastic matrix which models this scenario is .      Note that the matrix formed in describes how users transition between pages in the web after clicking a single link.  What does describe?  What does describe?  By , if is a regular stochastic matrix, then . Each entry of the unique steady-state vector is describing the how likely someone is to be on that webpage in the long run.  Therefore, is describing the popularity or importance of each page in the web.  The PageRank is the ranking assigned to each page based on its importance, which is determined from . The highest ranked page has PageRank 1, the second has PageRank 2, and so on.    Is the matrix from regular?   No. So we want to make adjustments.     Adjustment 1: Dangling Nodes   Adjustment 1   If a page has no outgoing links, a user moves to any page with equal probability. We call this modified stochastic matrix to .      With this adjustment, what is for ? Is it regular?     .      Adjustment 2   A user at any page will navigate to any page among those that their webpage links to with equal probability , and to any page in the web with equal probability . Then, the stochastic matrix becomes , where is an stochastic matrix with every entry equal to . The matrix is called the Google Matrix . The value is known as the damping factor . Google is said to use .      With this adjustment and with , what is for ? Is it regular?    We have that . Then , which is regular since the addition of guarantees that every entry of is positive.       Computing PageRank  Because is a regular stochastic matrix, we have that for any initial probability vector we have that . In practice, we can compute the PageRank for each page in the web by evaluating for large and then using . The elements of the resulting columns of give the PageRanks of each page in the web.    Let be the Google matrix from . Assuming , determine the PageRank of each of the pages in the web.    Note that the columns of are very close to one another. Thus, the columns of are close to the steady-state vector . It follows that . Ranking these entries from greatest to least, we see that          When PageRank was devised, in 1996, Yahoo! used humans to provide a \"index for the Internet\", which was 10 million pages.  The PageRank algortihm was produced as a competing method. The patent was awarded to Stanford University, and exclusively licensed to the newly formed Google corporation.  Brin and Page combined the PageRank algorithm with a webcrawler to provide regular updates to the Google matrix for the web.  The explosive growth of the web soon overwhelmed human based approaches to searching the internet.          Consider the following webpage:   A web containing 7 pages and the links between them.      Determine the Google matrix for this web, with .    We have that where is the matrix with a 1 in every entry. Then, we have that .      Determine the PageRank of each page if .    We have that . It follows that        "
 },
 {
   "id": "obj-10-2-topics-goals",
@@ -3409,7 +3409,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.1",
   "title": "",
-  "body": "  Recall : A rental company has three locations A, B, and C.     rented from    A B C    A .8 .1 .2    returned to B .2 .6 .3    C .0 .3 .5     There are 18 cars at each location initially. What happens in the long run?   "
+  "body": "  Recall : A rental company has three locations A, B, and C.     rented from    A B C    A .8 .1 .2    returned to B .2 .6 .3    C .0 .3 .5     There are 18 cars at each location initially. What happens in the long run?    Recall that the stochastic matrix for this problem is . Let . We have that the term in the Markov Chain is given by . Note is regular since has only positive entries. guarantees that there is a unique steady-state vector for ; that is, there is a unique probability vector so that . We now know that is an eigenvector of corresponding to an eigenvalue of which is also a probability vector. We have that the \"final\" vector in the Markov Chain is , where is the sum of the entries of . Thus, the final vector is .   "
 },
 {
   "id": "thm-regular-markov",
@@ -3418,7 +3418,7 @@ var ptx_lunr_docs = [
   "type": "Theorem",
   "number": "7.3",
   "title": "Convergence of Regular Stochastic Matrices.",
-  "body": " Convergence of Regular Stochastic Matrices   If is a regular stochastic matrix with and with unique steady-state vector , then:    There is a stochastic matrix such that .   For any starting probability vector , we have that .  Each column of equals .  is the unique eigenvector with eigenvalue .  All eigenvalues of satisfy .    "
+  "body": " Convergence of Regular Stochastic Matrices   If is a regular stochastic matrix with and with unique steady-state vector , then:    There is a stochastic matrix such that .   For any starting probability vector , we have that .  Each column of equals .  is the unique eigenvector with eigenvalue .  All eigenvalues of satisfy .     First, note that (2) is guaranteed since is regular and so has a unique steady state vector regardless of the starting probability vector . We can prove (3) by observing that for any , we have that the column of is given by by (2). Hence, every column of is equal to .   "
 },
 {
   "id": "ex-10-2-web",
@@ -3427,7 +3427,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.4",
   "title": "",
-  "body": "  Suppose we have 5 web pages that link to each other according to the following diagram:    Directed graph of 5 web page links, where nodes represent pages and arrows represent hyperlinks used to build a transition matrix.   Note that Page A has direct links to pages .  If a user on a page in this web is equally likely to go to any of the pages that their page links to, construct a stochastic matrix that represents how users navigate this web.   "
+  "body": "  Suppose we have 5 web pages that link to each other according to the following diagram:    Directed graph of 5 web page links, where nodes represent pages and arrows represent hyperlinks used to build a transition matrix.   Note that Page A has direct links to pages .   B and D.   If a user on a page in this web is equally likely to go to any of the pages that their page links to, construct a stochastic matrix that represents how users navigate this web.    Assuming at each step that we have to click a link to travel to the next page, we find . Notice that the fifth column is since there are no links leaving Page E. This creates a non-stochastic matrix, which is not good for our problem. To fix this we replace column 5 with since if you are on Page E, you are stuck that after each step since there is no way to travel somewhere else. Therefore, the stochastic matrix which models this scenario is .   "
 },
 {
   "id": "p-10-2-web-example-3",
@@ -3454,7 +3454,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.6",
   "title": "",
-  "body": "  With this adjustment, what is for ? Is it regular?   "
+  "body": "  With this adjustment, what is for ? Is it regular?     .   "
 },
 {
   "id": "note-adjust2",
@@ -3472,7 +3472,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.8",
   "title": "",
-  "body": "  With this adjustment and with , what is for ? Is it regular?   "
+  "body": "  With this adjustment and with , what is for ? Is it regular?    We have that . Then , which is regular since the addition of guarantees that every entry of is positive.   "
 },
 {
   "id": "p-10-2-computing-pagerank-3",
@@ -3481,7 +3481,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.9",
   "title": "",
-  "body": "  Let be the Google matrix from . Assuming , determine the PageRank of each of the pages in the web.   "
+  "body": "  Let be the Google matrix from . Assuming , determine the PageRank of each of the pages in the web.    Note that the columns of are very close to one another. Thus, the columns of are close to the steady-state vector . It follows that . Ranking these entries from greatest to least, we see that    "
 },
 {
   "id": "p-10-2-computing-pagerank-5",
@@ -3499,7 +3499,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.11",
   "title": "",
-  "body": "  Consider the following webpage:   A web containing 7 pages and the links between them.      Determine the Google matrix for this web, with .      Determine the PageRank of each page if .    "
+  "body": "  Consider the following webpage:   A web containing 7 pages and the links between them.      Determine the Google matrix for this web, with .    We have that where is the matrix with a 1 in every entry. Then, we have that .      Determine the PageRank of each page if .    We have that . It follows that     "
 },
 {
   "id": "Section-7-1",
@@ -3508,7 +3508,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "",
   "title": "7.1 Diagonalization of Symmetric Matrices",
-  "body": " 7.1 Diagonalization of Symmetric Matrices   7.1 Diagonalization of Symmetric Matrices   Overview   Topics   Symmetric matrices  Orthogonal diagonalization  Spectral decomposition     Goals   Construct an orthogonal diagonalization of a symmetric matrix.  Construct a spectral decomposition of a matrix.     Symmetric Matrix   A matrix is symmetric if .      Which of the following matrices are symmetric? Let and represent real numbers.          Is Symmetric   For any matrix with columns , the matrix is symmetric and has entries given by dot products of the columns of .     Orthogonality of Eigenspaces   If is symmetric and are eigenvectors corresponding to distinct eigenvalues, then and are orthogonal .  More generally, eigenspaces associated with distinct eigenvalues are orthogonal subspaces.      Example 1: Orthogonal Diagonalization    Diagonalize using an orthogonal matrix. The eigenvalues of are given.        Spectral Theorem    Recall that if is an orthogonal matrix, then .     Spectral Theorem   If is an  symmetric matrix, then:   All eigenvalues of are real.  The dimension of each eigenspace equals its algebraic multiplicity.  Eigenspaces corresponding to distinct eigenvalues are orthogonal.   can be orthogonally diagonalized as , where is orthogonal.       Spectral Decomposition   Suppose can be orthogonally diagonalized as . Then has the decomposition . Note that each term is a rank 1 matrix.        Construct a spectral decomposition of , given its orthogonal diagonalization:          Note in the solution to that if is the larger of the two eigenvalues and is a normalized eigenvector corresponding to , then is a close approximation of the matrix . In fact, it is the closest approximation of using a rank 1 matrix.  In general, if we label the eigenvalues of an symmetric matrix in non-increasing order by magnitude, so , then each matrix is the closest rank approximation of , which gets more accurate as approaches .   : The distance between two matrices is measured by subtracting the two matrices and calculating the square root of the sums of the squares of the entries in the resulting matrix. This calculation is the same calculation used to calculate the distance between two vectors. By closest, we mean that there is no rank matrix that is closer. There could be other rank matrices that are as close.      Construct a spectral decompositon of .      "
+  "body": " 7.1 Diagonalization of Symmetric Matrices   7.1 Diagonalization of Symmetric Matrices   Overview   Topics   Symmetric matrices  Orthogonal diagonalization  Spectral decomposition     Goals   Construct an orthogonal diagonalization of a symmetric matrix.  Construct a spectral decomposition of a matrix.     Symmetric Matrix   A matrix is symmetric if .      Which of the following matrices are symmetric? Let and represent real numbers.       Matrices and are symmetric. Matrix is symmetric if and only if . Matrix is not symmetric. In fact, a non-square matrix cannot possibly be symmetric.       Is Symmetric   For any matrix with columns , the matrix is symmetric and has entries given by dot products of the columns of .    Note that . Thus, is symmetric.     Orthogonality of Eigenspaces   If is symmetric and are eigenvectors corresponding to distinct eigenvalues, then and are orthogonal .  More generally, eigenspaces associated with distinct eigenvalues are orthogonal subspaces.    Suppose and suppose are eigenvectors of corresponding to distinct eigenvalues , respectively. Thus, and .  Our goal is to show that and are orthogonal. Therefore, we want to show that . Note the following: Thus, we have that . Subtracting the right side expression from both sides yields Since , we have that . Therefore, it must be the case that Hence, and are orthogonal.      Example 1: Orthogonal Diagonalization    Diagonalize using an orthogonal matrix. The eigenvalues of are given.     Let's start with finding the -eigenspace of . Note that . Since has two free variables, the -eigenspace is two dimensional. If we were only trying to diagonalize , then any basis of the -eigenspace would be fine. But we want to diagonalize so that is an orthogonal matrix. Therefore, we want to find an orthonormal basis of the -eigenspace . Thus, we choose the basis vectors .  Now, let's find a basis for the -eigenspace . Note that . Since has only a single free variable, any basis we choose will be an orthogonal basis, we will just make sure to use a normalized vector as a column of . Let . Note that this vector is guaranteed to be orthogonal to and by .  It follows that a diagonalization of is given by , where . Since is orthogonal, we have that , so this diagonalization could be written . We call this diagonalization using an orthogonal matrix an orthogonal diagonalization .       Spectral Theorem    Recall that if is an orthogonal matrix, then .     Spectral Theorem   If is an  symmetric matrix, then:   All eigenvalues of are real.  The dimension of each eigenspace equals its algebraic multiplicity.  Eigenspaces corresponding to distinct eigenvalues are orthogonal.   can be orthogonally diagonalized as , where is orthogonal.     Note that only symmetric matrices can be orthogonally diagonalized. This is because if is a matrix that can be diagonalized as , then , so is symmetric.      Spectral Decomposition   Suppose can be orthogonally diagonalized as . Then has the decomposition . Note that each term is a rank 1 matrix.        Construct a spectral decomposition of , given its orthogonal diagonalization:     Using the formula in , we have that . Note that the first term in the sum is a fairly close approximation of . In fact, it is the best rank 1 approximation of .         Note in the solution to that if is the larger of the two eigenvalues and is a normalized eigenvector corresponding to , then is a close approximation of the matrix . In fact, it is the closest approximation of using a rank 1 matrix.  In general, if we label the eigenvalues of an symmetric matrix in non-increasing order by magnitude, so , then each matrix is the closest rank approximation of , which gets more accurate as approaches .   : The distance between two matrices is measured by subtracting the two matrices and calculating the square root of the sums of the squares of the entries in the resulting matrix. This calculation is the same calculation used to calculate the distance between two vectors. By closest, we mean that there is no rank matrix that is closer. There could be other rank matrices that are as close.      Construct a spectral decompositon of .    Using the information from the solution to , we have   Since every eigenvalue has the same magnitude, each term of the Spectral Decomposition will be an equivalent rank 1 approximation according to the metric described above. For example, note that using the first term of the decomposition as an approximation results in the following error: . Using the third term of the decomposition as an approximation results in the following error: .  Adding any two of the three terms would lead to a best rank 2 approximation of . Note that the sum of the last two terms of our Spectral Decomposition yields the matrix , which is away from according to the metric described above.      "
 },
 {
   "id": "obj-7-1-topics-goals",
@@ -3544,7 +3544,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.13",
   "title": "",
-  "body": "  Which of the following matrices are symmetric? Let and represent real numbers.      "
+  "body": "  Which of the following matrices are symmetric? Let and represent real numbers.       Matrices and are symmetric. Matrix is symmetric if and only if . Matrix is not symmetric. In fact, a non-square matrix cannot possibly be symmetric.   "
 },
 {
   "id": "p-7-1-ata-symmetric-2",
@@ -3553,7 +3553,7 @@ var ptx_lunr_docs = [
   "type": "Note",
   "number": "7.14",
   "title": "",
-  "body": " For any matrix with columns , the matrix is symmetric and has entries given by dot products of the columns of .   "
+  "body": " For any matrix with columns , the matrix is symmetric and has entries given by dot products of the columns of .    Note that . Thus, is symmetric.   "
 },
 {
   "id": "thm-orth-eigenspaces",
@@ -3562,7 +3562,7 @@ var ptx_lunr_docs = [
   "type": "Theorem",
   "number": "7.15",
   "title": "Orthogonality of Eigenspaces.",
-  "body": " Orthogonality of Eigenspaces   If is symmetric and are eigenvectors corresponding to distinct eigenvalues, then and are orthogonal .  More generally, eigenspaces associated with distinct eigenvalues are orthogonal subspaces.   "
+  "body": " Orthogonality of Eigenspaces   If is symmetric and are eigenvectors corresponding to distinct eigenvalues, then and are orthogonal .  More generally, eigenspaces associated with distinct eigenvalues are orthogonal subspaces.    Suppose and suppose are eigenvectors of corresponding to distinct eigenvalues , respectively. Thus, and .  Our goal is to show that and are orthogonal. Therefore, we want to show that . Note the following: Thus, we have that . Subtracting the right side expression from both sides yields Since , we have that . Therefore, it must be the case that Hence, and are orthogonal.   "
 },
 {
   "id": "ex-7-1-orth-diag",
@@ -3571,7 +3571,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.16",
   "title": "",
-  "body": "  Diagonalize using an orthogonal matrix. The eigenvalues of are given.    "
+  "body": "  Diagonalize using an orthogonal matrix. The eigenvalues of are given.     Let's start with finding the -eigenspace of . Note that . Since has two free variables, the -eigenspace is two dimensional. If we were only trying to diagonalize , then any basis of the -eigenspace would be fine. But we want to diagonalize so that is an orthogonal matrix. Therefore, we want to find an orthonormal basis of the -eigenspace . Thus, we choose the basis vectors .  Now, let's find a basis for the -eigenspace . Note that . Since has only a single free variable, any basis we choose will be an orthogonal basis, we will just make sure to use a normalized vector as a column of . Let . Note that this vector is guaranteed to be orthogonal to and by .  It follows that a diagonalization of is given by , where . Since is orthogonal, we have that , so this diagonalization could be written . We call this diagonalization using an orthogonal matrix an orthogonal diagonalization .   "
 },
 {
   "id": "p-7-1-spectral-theorem-2",
@@ -3589,7 +3589,7 @@ var ptx_lunr_docs = [
   "type": "Theorem",
   "number": "7.18",
   "title": "Spectral Theorem.",
-  "body": " Spectral Theorem   If is an  symmetric matrix, then:   All eigenvalues of are real.  The dimension of each eigenspace equals its algebraic multiplicity.  Eigenspaces corresponding to distinct eigenvalues are orthogonal.   can be orthogonally diagonalized as , where is orthogonal.    "
+  "body": " Spectral Theorem   If is an  symmetric matrix, then:   All eigenvalues of are real.  The dimension of each eigenspace equals its algebraic multiplicity.  Eigenspaces corresponding to distinct eigenvalues are orthogonal.   can be orthogonally diagonalized as , where is orthogonal.     Note that only symmetric matrices can be orthogonally diagonalized. This is because if is a matrix that can be diagonalized as , then , so is symmetric.   "
 },
 {
   "id": "thm-spectral-decomposition",
@@ -3607,7 +3607,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.20",
   "title": "",
-  "body": "  Construct a spectral decomposition of , given its orthogonal diagonalization:    "
+  "body": "  Construct a spectral decomposition of , given its orthogonal diagonalization:     Using the formula in , we have that . Note that the first term in the sum is a fairly close approximation of . In fact, it is the best rank 1 approximation of .   "
 },
 {
   "id": "handout-section-7-1-spectral-7-1",
@@ -3625,7 +3625,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.22",
   "title": "",
-  "body": "  Construct a spectral decompositon of .   "
+  "body": "  Construct a spectral decompositon of .    Using the information from the solution to , we have   Since every eigenvalue has the same magnitude, each term of the Spectral Decomposition will be an equivalent rank 1 approximation according to the metric described above. For example, note that using the first term of the decomposition as an approximation results in the following error: . Using the third term of the decomposition as an approximation results in the following error: .  Adding any two of the three terms would lead to a best rank 2 approximation of . Note that the sum of the last two terms of our Spectral Decomposition yields the matrix , which is away from according to the metric described above.   "
 },
 {
   "id": "Section-7-2",
@@ -3634,7 +3634,7 @@ var ptx_lunr_docs = [
   "type": "Section",
   "number": "",
   "title": "7.2 Quadratic Forms",
-  "body": " 7.2 Quadratic Forms   7.2 Quadratic Forms   Overview   Topics   Quadratic forms  Change of variables  Principal axes theorem  Classification of quadratic forms     Goals   Characterize and classify quadratic forms using eigenvalues and eigenvectors.  Express quadratic forms in the form .  Apply the principal axes theorem to remove cross-product terms.    Motivating Question  Does the inequality below hold for all ?     Quadratic Form   A quadratic form is a function defined by   where is an  symmetric matrix.      Example 1    Compute and for the following matrices.                  The graphs of the quadratic forms from are given below. Students are not expected to sketch quadratic surfaces.   Graphs of the two quadratic curves Q_A and Q_B.       Example 2  As we will see shortly, properties of the symmetric matrix used to generate the quadratic form will allow us to determine characterisitcs about the quadratic form, such as whether it is always nonnegative. Therefore, if first presented with the quadratic form, it is useful to find the symmetric matrix which generates the quadratic form.    Write the quadratic form below in the form for .      Note in the above example it is difficult to determine whether is always nonnegative. This is due to the cross-product terms, terms of the form , since these terms could be positive or negative depending on the input.  To help us better determine properties of , we would like to perform a change of variables to obtain an equivalent quadratic form which no longer has any cross-product terms. Recall that we can find a symmetric matrix so that . Since is symmetric, we know by that for a diagonal matrix and orthogonal matrix .  What happens when we make the change of variables ?    Example 3: Removing Cross Terms   Principal Axes Theorem   If is symmetric, then there exists an orthogonal change of variables such that the quadratic form becomes , with no cross-product terms.      Use the orthogonal diagonalization of to remove cross-product terms from .       Classifying Quadratic Forms   Definiteness   A quadratic form is:   Positive definite if for all .  Negative definite if for all .  Positive semidefinite if for all .  Negative semidefinite if for all .  Indefinite if takes both positive and negative values.       Eigenvalue Classification   If is symmetric with eigenvalues , then:   is positive definite iff .  is negative definite iff .  is positive semidefinite iff .  is negative semidefinite iff .  is indefinite iff .          Determine whether the inequality holds for all :       "
+  "body": " 7.2 Quadratic Forms   7.2 Quadratic Forms   Overview   Topics   Quadratic forms  Change of variables  Principal axes theorem  Classification of quadratic forms     Goals   Characterize and classify quadratic forms using eigenvalues and eigenvectors.  Express quadratic forms in the form .  Apply the principal axes theorem to remove cross-product terms.    Motivating Question  Does the inequality below hold for all ?     Quadratic Form   A quadratic form is a function defined by   where is an  symmetric matrix.      Example 1    Compute and for the following matrices.          Note that            Note that      The graphs of the quadratic forms from are given below. Students are not expected to sketch quadratic surfaces.   Graphs of the two quadratic curves Q_A and Q_B.       Example 2  As we will see shortly, properties of the symmetric matrix used to generate the quadratic form will allow us to determine characterisitcs about the quadratic form, such as whether it is always nonnegative. Therefore, if first presented with the quadratic form, it is useful to find the symmetric matrix which generates the quadratic form.    Write the quadratic form below in the form for .     We have that satisfies .     Note in the above example it is difficult to determine whether is always nonnegative. This is due to the cross-product terms, terms of the form , since these terms could be positive or negative depending on the input.  To help us better determine properties of , we would like to perform a change of variables to obtain an equivalent quadratic form which no longer has any cross-product terms. Recall that we can find a symmetric matrix so that . Since is symmetric, we know by that for a diagonal matrix and orthogonal matrix .  What happens when we make the change of variables ?   Let be the symmetric matrix which satisfies . Since is symmetric, we can orthogonally diagonalize it as where is an orthogonal matrix. Let . Multiplying both sides by yields , where we used . Thus, using yields . Since is a diagonal matrix with the eigenvalues of on the diagonal, we have that .     Example 3: Removing Cross Terms   Principal Axes Theorem   If is symmetric, then there exists an orthogonal change of variables such that the quadratic form becomes , with no cross-product terms.      Use the orthogonal diagonalization of to remove cross-product terms from .     Note that . Let . Then, we will make the change of variables . Under this change of variables, note the following: . Therefore, we see that making the appropriate change of variables yields a quadratic from without any cross-product terms.      Classifying Quadratic Forms   Definiteness   A quadratic form is:   Positive definite if for all .  Negative definite if for all .  Positive semidefinite if for all .  Negative semidefinite if for all .  Indefinite if takes both positive and negative values.       Eigenvalue Classification   If is symmetric with eigenvalues , then:   is positive definite iff .   for all .   is negative definite iff .   for all .   is positive semidefinite iff .   for all .   is negative semidefinite iff .   for all .   is indefinite iff .   for some and for some .           Determine whether the inequality holds for all :     Note that the symmetric matrix for which is . We have that . Thus, the eigenvalues of are . It follows that under a suitable change of variables for all inputs . Therefore, for all inputs . Thus, is a positive semidefinite quadratic form.      "
 },
 {
   "id": "obj-7-2-topics-goals",
@@ -3670,7 +3670,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.24",
   "title": "",
-  "body": "  Compute and for the following matrices.                 "
+  "body": "  Compute and for the following matrices.          Note that            Note that     "
 },
 {
   "id": "ex-7-2-matrix-from-qf",
@@ -3679,7 +3679,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.25",
   "title": "",
-  "body": "  Write the quadratic form below in the form for .    "
+  "body": "  Write the quadratic form below in the form for .     We have that satisfies .   "
 },
 {
   "id": "thm-principal-axes",
@@ -3697,7 +3697,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.27",
   "title": "",
-  "body": "  Use the orthogonal diagonalization of to remove cross-product terms from .    "
+  "body": "  Use the orthogonal diagonalization of to remove cross-product terms from .     Note that . Let . Then, we will make the change of variables . Under this change of variables, note the following: . Therefore, we see that making the appropriate change of variables yields a quadratic from without any cross-product terms.   "
 },
 {
   "id": "def-classification",
@@ -3715,7 +3715,7 @@ var ptx_lunr_docs = [
   "type": "Theorem",
   "number": "7.29",
   "title": "Eigenvalue Classification.",
-  "body": " Eigenvalue Classification   If is symmetric with eigenvalues , then:   is positive definite iff .  is negative definite iff .  is positive semidefinite iff .  is negative semidefinite iff .  is indefinite iff .    "
+  "body": " Eigenvalue Classification   If is symmetric with eigenvalues , then:   is positive definite iff .   for all .   is negative definite iff .   for all .   is positive semidefinite iff .   for all .   is negative semidefinite iff .   for all .   is indefinite iff .   for some and for some .     "
 },
 {
   "id": "ex-7-2-motivation",
@@ -3724,7 +3724,7 @@ var ptx_lunr_docs = [
   "type": "Example",
   "number": "7.30",
   "title": "",
-  "body": "  Determine whether the inequality holds for all :    "
+  "body": "  Determine whether the inequality holds for all :     Note that the symmetric matrix for which is . We have that . Thus, the eigenvalues of are . It follows that under a suitable change of variables for all inputs . Therefore, for all inputs . Thus, is a positive semidefinite quadratic form.   "
 },
 {
   "id": "Section-7-3",
